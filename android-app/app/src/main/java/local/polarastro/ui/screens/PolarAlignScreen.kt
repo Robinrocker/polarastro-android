@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import local.polarastro.astro.AstroEngine
 import local.polarastro.ui.components.AstroCard
+import local.polarastro.ui.components.CompassAssistCard
 import local.polarastro.ui.components.MetricRow
 import local.polarastro.ui.components.PolarScope
 import local.polarastro.ui.components.Site
@@ -81,5 +82,13 @@ fun PolarAlignScreen(now: Long, site: Site, inverted: Boolean, onInverted: (Bool
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+
+        CompassAssistCard(
+            now = now,
+            site = site,
+            starName = starName,
+            targetAzDeg = data.azDeg,
+            targetAltDeg = data.altDeg
+        )
     }
 }
